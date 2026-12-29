@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frost &amp; Brew Cafe — Warm Cups &amp; Snowy Moments</title>
+
+  <!-- Feature CSS Connections -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/snow.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/billing.css" />
+  <link rel="stylesheet" href="css/feedback.css" />
+
+  <!-- PDF Export Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <!-- Feature JS Connections (ordered so shared state loads first) -->
+  <script src="js/state.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/billing.js" defer></script>
+  <script src="js/feedback.js" defer></script>
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar no-print">
+    <div class="brand" onclick="navigateTo('home')">
+      <div class="brand-icon">☕</div>
+      <div>
+        <div class="brand-name">Frost &amp; Brew Cafe</div>
+        <div class="brand-sub">Est. Winter 2026</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">❄️ Home &amp; Thoughts</button>
+      <button class="nav-btn" data-page="menu" onclick="navigateTo('menu')">☕ Menu</button>
+      <button class="nav-btn" data-page="billing" onclick="navigateTo('billing')">🧾 Billing &amp; Receipt <span class="cart-badge" id="navCartBadge">0</span></button>
+      <button class="nav-btn" data-page="feedback" onclick="navigateTo('feedback')">⭐ Feedback</button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- HOME GROUP -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-pill">❄ Winter Seasonal Menu Now Open</div>
+          <h1>Frost &amp; Brew Cafe</h1>
+          <p class="hero-tagline">Warm cups, snowy moments, and stories shared in every sip.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="navigateTo('menu')">Explore Menu →</button>
+            <button class="btn-secondary" onclick="navigateTo('billing')">View Live Bill</button>
+          </div>
+        </div>
+        <div class="thought-card">
+          <div class="thought-label">
+            <span>❄ Daily Winter Thoughts</span>
+            <button class="btn-ghost" onclick="nextQuote()">Next Quote ↻</button>
+          </div>
+          <p class="thought-quote" id="quoteText">"A warm mug in cold hands is winter's quietest way of saying everything will be alright."</p>
+          <div class="thought-author" id="quoteAuthor">— Frost &amp; Brew Journal</div>
+        </div>
+      </div>
+      <div class="highlights-grid">
+        <div class="highlight-card"><div class="highlight-icon">🔥</div><h3>Small-Batch Espresso</h3><p>Rich, velvety roasts steeped slowly and topped with steamed oat or farm milk.</p></div>
+        <div class="highlight-card"><div class="highlight-icon">🥐</div><h3>Fireside Pastries</h3><p>Flaky cardamom buns, spiced apple galettes, and warm cocoa croissants.</p></div>
+        <div class="highlight-card"><div class="highlight-icon">📸</div><h3>Custom Menu Photos</h3><p>Personalize every menu item with photos from your device.</p></div>
+        <div class="highlight-card"><div class="highlight-icon">🧾</div><h3>Instant PDF Receipts</h3><p>Calculate GST automatically and download or print a crisp receipt PDF.</p></div>
+      </div>
+    </section>
+
+    <!-- MENU GROUP -->
+    <section id="page-menu" class="page">
+      <div class="section-header">
+        <div><h2>Seasonal Winter Menu</h2><p>Upload custom photos to any card or add new creations.</p></div>
+        <div class="menu-controls">
+          <button class="filter-btn active" onclick="filterMenu('All', this)">All</button>
+          <button class="filter-btn" onclick="filterMenu('Hot Coffee', this)">Hot Coffee</button>
+          <button class="filter-btn" onclick="filterMenu('Cold Brews', this)">Cold Brews</button>
+          <button class="filter-btn" onclick="filterMenu('Winter Pastries', this)">Winter Pastries</button>
+          <button class="filter-btn" onclick="filterMenu('Snacks', this)">Snacks</button>
+          <button class="btn-add-item" onclick="toggleAddItemForm()">+ Add New Item</button>
+        </div>
+      </div>
+      <div class="add-item-panel" id="addItemPanel">
+        <form id="newItemForm" onsubmit="addNewMenuItem(event)">
+          <div class="form-grid">
+            <div class="form-group"><label for="newItemName">Item Name</label><input type="text" id="newItemName" required /></div>
+            <div class="form-group"><label for="newItemCategory">Category</label><select id="newItemCategory"><option>Hot Coffee</option><option>Cold Brews</option><option>Winter Pastries</option><option>Snacks</option></select></div>
+            <div class="form-group"><label for="newItemPrice">Price (₹)</label><input type="number" id="newItemPrice" min="1" required /></div>
+            <div class="form-group"><label for="newItemPhoto">Upload Photo</label><input type="file" id="newItemPhoto" accept="image/*" /></div>
+            <div class="form-group full-width"><label for="newItemDesc">Description</label><input type="text" id="newItemDesc" required /></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="toggleAddItemForm()">Cancel</button>
+            <button type="submit" class="btn-primary">Save to Menu</button>
+          </div>
+        </form>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- BILLING GROUP -->
+    <section id="page-billing" class="page">
+      <div class="section-header no-print">
+        <div><h2>Billing &amp; Receipt</h2><p>Adjust quantities, enter guest details, and download or print PDF.</p></div>
+        <button class="btn-secondary" onclick="clearCart()">Clear Bill</button>
+      </div>
+      <div class="billing-layout">
+        <div class="billing-panel no-print">
+          <h3>Guest &amp; Table Details</h3>
+          <div class="guest-inputs">
+            <div class="form-group"><label for="customerName">Customer Name</label><input type="text" id="customerName" oninput="updateReceipt()" /></div>
+            <div class="form-group"><label for="tableNumber">Table Number</label><input type="text" id="tableNumber" oninput="updateReceipt()" /></div>
+          </div>
+          <h3>Order Items</h3>
+          <div class="cart-list" id="cartList"></div>
+          <div class="billing-actions">
+            <button class="btn-primary" onclick="downloadReceiptPDF()">⬇ Download Receipt as PDF</button>
+            <button class="btn-secondary" onclick="printReceipt()">🖨 Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="receipt-wrapper">
+          <div class="receipt" id="receiptPrintable">
+            <div class="receipt-header"><h2>Frost &amp; Brew Cafe</h2><p>Warm cups, snowy moments, and stories shared in every sip.</p></div>
+            <div class="receipt-meta">
+              <div><strong>Guest:</strong> <span id="recCustomer">Walk-in Guest</span></div>
+              <div><strong>Table:</strong> <span id="recTable">—</span></div>
+              <div><strong>Bill #:</strong> <span id="recOrderId">FB-1001</span></div>
+              <div><strong>Date:</strong> <span id="recDate"></span></div>
+            </div>
+            <table class="receipt-table"><thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Price</th></tr></thead><tbody id="receiptItems"></tbody></table>
+            <div class="receipt-totals">
+              <div class="total-row"><span>Subtotal</span><span id="recSubtotal">₹0.00</span></div>
+              <div class="total-row"><span>GST (5%)</span><span id="recGst">₹0.00</span></div>
+              <div class="total-row grand"><span>Grand Total</span><span id="recGrandTotal">₹0.00</span></div>
+            </div>
+            <div class="receipt-footer">Thank you for warming up with us! ❄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK GROUP -->
+    <section id="page-feedback" class="page">
+      <div class="section-header"><div><h2>Guest Feedback</h2><p>Share your favorite winter sip and leave a cozy note.</p></div></div>
+      <div class="feedback-layout">
+        <form id="feedbackForm" class="feedback-form-card" onsubmit="submitFeedback(event)">
+          <h3>Leave a Review</h3>
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="star-selector" id="starSelector">
+              <button type="button" class="star-btn active" data-value="1">★</button>
+              <button type="button" class="star-btn active" data-value="2">★</button>
+              <button type="button" class="star-btn active" data-value="3">★</button>
+              <button type="button" class="star-btn active" data-value="4">★</button>
+              <button type="button" class="star-btn active" data-value="5">★</button>
+            </div>
+          </div>
+          <div class="form-group"><label for="fbName">Customer Name</label><input type="text" id="fbName" required /></div>
+          <div class="form-group"><label for="fbItem">Favorite Item</label><select id="fbItem" required></select></div>
+          <div class="form-group"><label for="fbComment">Comments / Thoughts</label><textarea id="fbComment" required></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;">Submit Feedback</button>
+        </form>
+        <div class="reviews-panel"><h3>Recent Cafe Reviews (<span id="reviewCount">0</span>)</h3><div class="reviews-grid" id="reviewsGrid"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-nav-bar no-print">
+    <button class="btn-secondary" id="backBtn" onclick="goBack()">← Back</button>
+    <button class="btn-primary" onclick="navigateTo('billing')">🧾 Billing &amp; Receipt <span class="cart-badge" id="bottomCartBadge">0</span></button>
+  </footer>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

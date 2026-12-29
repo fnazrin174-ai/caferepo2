@@ -1,0 +1,10 @@
+.feedback-layout { display: grid; grid-template-columns: 0.95fr 1.35fr; gap: 28px; align-items: start; }
+.feedback-form-card { background: var(--card-bg); border: 1px solid var(--silver); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-soft); }
+.star-selector { display: flex; gap: 8px; }
+.star-btn { background: none; border: none; font-size: 2rem; color: #cbd5e1; cursor: pointer; }
+.star-btn.hovered, .star-btn.active { color: #f59e0b; transform: scale(1.1); }
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.review-card { background: var(--card-bg); border: 1px solid var(--silver); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-soft); }
+.review-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.review-stars { color: #f59e0b; }
+.review-fav { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--frost-bg); color: var(--frost-deep); font-size: 0.76rem; font-weight: 600; margin-bottom: 10px; }

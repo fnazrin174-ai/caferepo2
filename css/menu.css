@@ -1,0 +1,21 @@
+.menu-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--silver); background: rgba(255, 255, 255, 0.85); font-weight: 600; cursor: pointer; }
+.filter-btn.active { background: var(--frost-deep); color: #fff; border-color: var(--frost-deep); }
+.btn-add-item { padding: 8px 16px; border-radius: 999px; border: none; background: var(--espresso); color: #fff; font-weight: 600; cursor: pointer; }
+.add-item-panel { display: none; background: var(--card-bg); border: 1px solid var(--silver); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+.add-item-panel.open { display: block; }
+.form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.menu-card { display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--silver); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); }
+.menu-photo-wrap { position: relative; width: 100%; height: 175px; background: #e8f1f8; display: flex; align-items: center; justify-content: center; }
+.menu-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--frost-deep); font-weight: 600; }
+.category-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(29, 45, 58, 0.78); color: #fff; font-size: 0.72rem; }
+.upload-photo-btn { position: absolute; bottom: 10px; right: 10px; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--silver); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.upload-photo-btn input { display: none; }
+.menu-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.menu-card-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.menu-price { font-weight: 700; color: var(--frost-deep); }
+.menu-desc { color: var(--muted); font-size: 0.87rem; margin-bottom: 16px; flex: 1; }
+.btn-bill { width: 100%; padding: 10px; border: none; border-radius: 10px; background: var(--espresso); color: #fff; font-weight: 600; cursor: pointer; }
